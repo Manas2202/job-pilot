@@ -1,0 +1,41 @@
+{
+  "targets": [
+    {
+      "company": "Stripe",
+      "ats": "greenhouse",
+      "token": "stripe"
+    }
+  ],
+  "_howTo": "Add ~30 companies. Find the token in the company's careers URL: boards.greenhouse.io/<token>, jobs.lever.co/<token>, jobs.ashbyhq.com/<token>. Then run `npm run cli -- verify-targets`. Note: Deel's public Ashby board was empty when checked (Dec 2026); Deel roles reach you via job-alert emails instead.",
+  "_candidatesToLookUp": [
+    "Razorpay",
+    "Juspay",
+    "PhonePe",
+    "Cred",
+    "Groww",
+    "Zerodha",
+    "Postman",
+    "BrowserStack",
+    "Atlassian",
+    "Rippling",
+    "Airwallex",
+    "Wise",
+    "Revolut",
+    "Checkout.com",
+    "Adyen",
+    "Plaid",
+    "Coinbase",
+    "Cashfree",
+    "Setu",
+    "M2P Fintech",
+    "Jupiter",
+    "Slice",
+    "Navi",
+    "Pine Labs",
+    "PayU",
+    "Mastercard",
+    "Visa",
+    "Chargebee",
+    "Freshworks"
+  ]
+}

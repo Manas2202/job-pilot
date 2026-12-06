@@ -1,0 +1,12 @@
+{
+  "title": "Senior Java Engineer",
+  "company": "Synthetic Enterprise B",
+  "location": "Mumbai",
+  "remote": false,
+  "salaryText": "",
+  "rawJD": "SYNTHETIC SAMPLE \u2014 replace with a real JD.\n8+ years of Java and Spring Boot. Oracle PL/SQL, WebLogic, on-site in Mumbai five days a week. Experience leading teams of 10+ engineers.",
+  "expected": {
+    "minFit": 0,
+    "maxFit": 45
+  }
+}

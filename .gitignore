@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Personal data never goes in the repo
+data/*
+!data/*.example.json
+!data/.gitkeep
+
+backups/
+
+.idea/
+.env.backup-*
+web/node_modules/
+web/dist/
+.sync-*

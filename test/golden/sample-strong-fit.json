@@ -1,0 +1,12 @@
+{
+  "title": "Senior Backend Engineer, Payments",
+  "company": "Synthetic Fintech A",
+  "location": "Pune",
+  "remote": false,
+  "salaryText": "₹30–42L",
+  "rawJD": "SYNTHETIC SAMPLE — replace with a real JD.\nWe are building payment orchestration APIs used by thousands of merchants.\nYou will design and own Node.js/TypeScript microservices (NestJS preferred), work with MongoDB and Redis, and run services on Kubernetes in a public cloud.\nRequirements: 3-6 years of backend experience; strong system design; event-driven architecture (Kafka or similar message brokers); CI/CD; production on-call.\nNice to have: payments or fintech domain, Go.",
+  "expected": {
+    "minFit": 75,
+    "maxFit": 100
+  }
+}

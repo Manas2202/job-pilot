@@ -1,0 +1,12 @@
+# Caddy gets and renews the HTTPS certificate for $DOMAIN automatically.
+# The domain's DNS A record must point at this server, and ports 80 + 443 must be open.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:3000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

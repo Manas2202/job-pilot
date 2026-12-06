@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Jane Doe",
+    "headline": "Backend Engineer",
+    "email": "jane@example.com",
+    "phone": "+91 00000 00000",
+    "location": "Pune, India",
+    "links": {
+      "github": "https://github.com/janedoe"
+    },
+    "yearsExp": 4,
+    "noticePeriodDays": 30,
+    "summary": "Backend engineer building Node.js services."
+  },
+  "skills": [
+    {
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Node.js",
+          "aliases": [
+            "node"
+          ]
+        },
+        {
+          "name": "NestJS",
+          "aliases": []
+        },
+        {
+          "name": "TypeScript",
+          "aliases": [
+            "ts"
+          ]
+        },
+        {
+          "name": "Go",
+          "aliases": [
+            "golang"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Data",
+      "items": [
+        {
+          "name": "MongoDB",
+          "aliases": [
+            "mongo"
+          ]
+        },
+        {
+          "name": "Redis",
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "excludedSkills": [
+    "PHP"
+  ],
+  "roles": [
+    {
+      "id": "acme",
+      "title": "Software Engineer",
+      "company": "Acme",
+      "start": "2022-01",
+      "end": null,
+      "bullets": [
+        {
+          "id": "acme-orders-api",
+          "onResume": true,
+          "text": "Built an order service in NestJS and MongoDB handling 40K+ orders per day.",
+          "skills": [
+            "NestJS",
+            "MongoDB"
+          ],
+          "metrics": [
+            "40K+ orders per day"
+          ]
+        },
+        {
+          "id": "acme-cache",
+          "onResume": true,
+          "text": "Added Redis caching to the catalogue API, cutting p95 latency from 800 ms to 120 ms.",
+          "skills": [
+            "Redis"
+          ],
+          "metrics": [
+            "800 ms",
+            "120 ms"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "institution": "Example University",
+      "start": "2017",
+      "end": "2021"
+    }
+  ]
+}

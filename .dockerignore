@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+.env
+.env.*
+test
+*.tsbuildinfo
+.git
+backups
+web/node_modules
+web/dist

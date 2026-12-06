@@ -1,0 +1,61 @@
+{
+  "name": "job-pilot",
+  "version": "0.1.0",
+  "description": "Flash: a daily job-search pipeline with a web app \u2014 collect, score, tailor (with a no-fabrication guardrail), approve, track, report.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/src/main.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/main.ts",
+    "cli": "ts-node --transpile-only src/cli.ts",
+    "test": "jest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:web": "npm --prefix web run build",
+    "build:all": "npm run build && npm run build:web",
+    "dev:web": "npm --prefix web run dev",
+    "setup": "npm install && npm --prefix web install"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@nestjs/bullmq": "^11.0.5",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/mongoose": "^11.0.4",
+    "@nestjs/platform-express": "^11.2.12",
+    "bullmq": "^5.81.6",
+    "dotenv": "^18.0.10",
+    "html-to-text": "^10.0.1",
+    "mongoose": "^8.24.12",
+    "puppeteer": "^24.43.1",
+    "reflect-metadata": "^0.2.2",
+    "rss-parser": "^3.13.0",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.2.12",
+    "@types/express": "^5.0.6",
+    "@types/html-to-text": "^9.0.4",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/test"
+    ],
+    "testMatch": [
+      "**/*.spec.ts"
+    ]
+  }
+}
