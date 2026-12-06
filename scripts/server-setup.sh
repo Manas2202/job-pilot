@@ -18,7 +18,15 @@ if ! swapon --show | grep -q /swapfile; then
   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
 
-if command -v ufw >/dev/null; then
+if [ -f /etc/iptables/rules.v4 ]; then
+  # Oracle Cloud Ubuntu images: iptables blocks everything except SSH, even after the
+  # VCN security list allows it. Open 80/443 here too, and don't enable ufw on top.
+  if ! sudo iptables -C INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT 2>/dev/null; then
+    echo "==> Opening ports 80/443 in iptables (Oracle Cloud image)"
+    sudo iptables -I INPUT 6 -p tcp -m multiport --dports 80,443 -j ACCEPT
+    sudo netfilter-persistent save
+  fi
+elif command -v ufw >/dev/null; then
   echo "==> Firewall: allow SSH, HTTP, HTTPS only"
   sudo ufw allow OpenSSH >/dev/null
   sudo ufw allow 80/tcp >/dev/null
