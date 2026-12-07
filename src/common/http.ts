@@ -43,7 +43,19 @@ export async function fetchWithRetry(url: string, init: RequestInit = {}, opts: 
   throw lastErr;
 }
 
-export async function fetchJson<T>(url: string, init?: RequestInit, opts?: RetryOptions): Promise<T> {
-  const res = await fetchWithRetry(url, init, opts);
-  return (await res.json()) as T;
+/** Like fetchWithRetry, but the body is read inside the same timeout and retry loop. */
+export async function fetchJson<T>(url: string, init: RequestInit = {}, opts: RetryOptions = {}): Promise<T> {
+  const { retries = 3, baseDelayMs = 500 } = opts;
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetchWithRetry(url, init, { ...opts, retries: 0 });
+      return (await res.json()) as T;
+    } catch (e) {
+      lastErr = e;
+      if ((e as { fatal?: boolean }).fatal) throw e;
+      if (attempt < retries) await sleep(baseDelayMs * 2 ** attempt + Math.random() * 250);
+    }
+  }
+  throw lastErr;
 }

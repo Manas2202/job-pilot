@@ -43,7 +43,7 @@ export class ScoringService {
       schema: LlmScoreSchema,
       system: SCORE_SYSTEM,
       user: scoreUserPrompt(this.facts.fb.promptText(true), job),
-      maxTokens: 1200,
+      maxTokens: 1500,
     });
     return data;
   }

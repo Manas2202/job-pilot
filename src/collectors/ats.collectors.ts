@@ -22,6 +22,8 @@ interface GreenhouseJob {
 export async function collectGreenhouse(t: Extract<Target, { ats: 'greenhouse' }>): Promise<RawJob[]> {
   const data = await fetchJson<{ jobs: GreenhouseJob[] }>(
     `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(t.token)}/jobs?content=true`,
+    {},
+    { timeoutMs: 120_000 },
   );
   return (data.jobs ?? []).map((j) => ({
     source: 'greenhouse',
@@ -50,7 +52,7 @@ interface LeverPosting {
 }
 
 export async function collectLever(t: Extract<Target, { ats: 'lever' }>): Promise<RawJob[]> {
-  const data = await fetchJson<LeverPosting[]>(`https://api.lever.co/v0/postings/${encodeURIComponent(t.token)}?mode=json`);
+  const data = await fetchJson<LeverPosting[]>(`https://api.lever.co/v0/postings/${encodeURIComponent(t.token)}?mode=json`, {}, { timeoutMs: 120_000 });
   return (data ?? []).map((p) => {
     const lists = (p.lists ?? []).map((l) => `${l.text}\n${htmlToPlain(l.content)}`).join('\n\n');
     const location = p.categories?.allLocations?.join(' / ') || p.categories?.location || '';
@@ -95,6 +97,8 @@ interface AshbyJob {
 export async function collectAshby(t: Extract<Target, { ats: 'ashby' }>): Promise<RawJob[]> {
   const data = await fetchJson<{ jobs: AshbyJob[] }>(
     `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(t.token)}?includeCompensation=true`,
+    {},
+    { timeoutMs: 120_000 },
   );
   return (data.jobs ?? []).map((j) => {
     const salary = j.compensation?.summaryComponents?.find((c) => c.compensationType === 'Salary');

@@ -33,6 +33,11 @@ describe('filters', () => {
     [{ title: 'Frontend Engineer', location: 'Pune' }, false],
     [{ title: 'Backend Intern', location: 'Pune' }, false],
     [{ title: 'Backend Engineer', location: 'Bengaluru', rawJD: '10+ years required' }, false],
+    [{ title: 'Backend Engineer', location: 'Remote', rawJD: 'You must be based in the US.' }, false],
+    [{ title: 'Backend Engineer', location: 'Remote', rawJD: 'Relocation to Dublin is provided.' }, false],
+    [{ title: 'Backend Engineer', location: 'Remote', rawJD: 'Must be authorized to work in the United States.' }, false],
+    [{ title: 'Backend Engineer', location: 'Pune', rawJD: 'Relocation to Pune supported.' }, true],
+    [{ title: 'Backend Engineer', location: 'Remote', rawJD: 'Fully remote, work from anywhere.' }, true],
   ])('%o -> %s', (over, ok) => {
     expect(passesFilters(normalizeJob({ ...base, ...over })).ok).toBe(ok);
   });

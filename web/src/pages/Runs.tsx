@@ -13,6 +13,7 @@ type Health = {
   successRate: number | null;
   avgDurationSec: number | null;
   nextRunAt: string;
+  schedule?: string;
 };
 
 export function RunsPage() {
@@ -40,7 +41,7 @@ export function RunsPage() {
       {run.isError && <div className="mb-4"><ErrorNote error={run.error} /></div>}
 
       <section className="panel mb-5 grid grid-cols-2 md:grid-cols-4 divide-x divide-frost-2">
-        <Figure label="Next scheduled run" value={`in ${until(d.nextRunAt)}`} hint="daily at 07:00 IST" />
+        <Figure label="Next scheduled run" value={`in ${until(d.nextRunAt)}`} hint={d.schedule ?? 'daily'} />
         <Figure label="Success rate" value={d.successRate === null ? '—' : `${d.successRate}%`} hint={`last ${d.runs.length} runs`} />
         <Figure label="Average duration" value={d.avgDurationSec === null ? '—' : duration(d.avgDurationSec * 1000)} />
         <Figure label="Failed jobs parked" value={d.deadLetters.length} tone={d.deadLetters.length ? 'warn' : undefined} hint="after all retries" />

@@ -28,8 +28,8 @@ export const EnvSchema = z.object({
   ANTHROPIC_API_KEY: optStr,
   LLM_MODEL_FAST: z.string().default('claude-haiku-5-5'),
   LLM_MODEL_SMART: z.string().default('claude-sonnet-5-5'),
-  LLM_DAILY_COST_CAP_USD: num(2),
-  LLM_PRICING_JSON: z.string().default('{"claude-haiku-5-5":[1,5],"claude-sonnet-5-5":[3,15]}'),
+  LLM_DAILY_COST_CAP_USD: num(4),
+  LLM_PRICING_JSON: z.string().default('{"claude-haiku-5-5":[0.1,0.5],"claude-sonnet-5-5":[2,10],"claude-opus-5-5":[4,20]}'),
 
   FACT_BANK_PATH: z.string().default('data/fact-bank.json'),
   TARGETS_PATH: z.string().default('data/targets.json'),
@@ -42,6 +42,12 @@ export const EnvSchema = z.object({
   PREP_MIN_FIT: num(85),
   MAX_READY_PER_DAY: num(12),
   FOLLOW_UP_DAYS: num(7),
+
+  /** Hours (0-23, in TZ_NAME) at which the pipeline runs every day, comma-separated. */
+  RUN_HOURS: z
+    .string()
+    .default('7,14,21')
+    .refine((v) => v.split(',').every((h) => /^\d{1,2}$/.test(h.trim()) && Number(h) <= 23), 'RUN_HOURS must be hours 0-23, comma-separated'),
 
   AUTO_SUBMIT_ENABLED: bool,
   PUPPETEER_EXECUTABLE_PATH: optStr,
@@ -58,4 +64,14 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     throw new Error(`Invalid environment:\n${lines.join('\n')}`);
   }
   return r.data;
+}
+
+/** Sorted run hours from RUN_HOURS, e.g. [7, 14, 21]. */
+export function runHours(cfg: Pick<Env, 'RUN_HOURS'>): number[] {
+  return [...new Set(cfg.RUN_HOURS.split(',').map((h) => Number(h.trim())))].sort((a, b) => a - b);
+}
+
+/** Human label, e.g. "Daily at 07:00, 14:00, 21:00". */
+export function scheduleLabel(cfg: Pick<Env, 'RUN_HOURS'>): string {
+  return `Daily at ${runHours(cfg).map((h) => `${String(h).padStart(2, '0')}:00`).join(', ')}`;
 }

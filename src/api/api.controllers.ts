@@ -3,7 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model } from 'mongoose';
 import { loadAnswers } from '../apply/answers';
 import { CollectorsService } from '../collectors/collectors.service';
-import { APP_CONFIG, Env } from '../config/env';
+import { APP_CONFIG, Env, scheduleLabel } from '../config/env';
 import { DailyRun, MODELS } from '../database/schemas';
 import { FactBankService } from '../fact-bank/fact-bank.service';
 import { LlmService } from '../llm/llm.service';
@@ -146,7 +146,7 @@ export class SettingsController {
         modelFast: this.cfg.LLM_MODEL_FAST,
         modelSmart: this.cfg.LLM_MODEL_SMART,
         timezone: this.cfg.TZ_NAME,
-        schedule: 'Daily at 07:00',
+        schedule: scheduleLabel(this.cfg),
         autoSubmit: this.cfg.AUTO_SUBMIT_ENABLED,
       },
     };

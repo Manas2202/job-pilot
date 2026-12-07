@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { APP_CONFIG, Env } from '../config/env';
+import { APP_CONFIG, Env, runHours, scheduleLabel } from '../config/env';
 import { DailyRun, DeadLetter, Job, JobStatus, LlmCall, MODELS, TailoredResume } from '../database/schemas';
 import { FactBankService } from '../fact-bank/fact-bank.service';
 import { fitBand, responseRates } from '../tracker/stats.service';
@@ -53,13 +53,15 @@ export class ReportsService {
   }
 
   nextRunAt(): Date {
-    // Next 07:00 in TZ_NAME.
+    // Next run hour (RUN_HOURS) in TZ_NAME.
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: this.cfg.TZ_NAME, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
     const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
     const m = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
     const minutesNow = h * 60 + m;
-    const minutesUntil = minutesNow < 7 * 60 ? 7 * 60 - minutesNow : 24 * 60 - minutesNow + 7 * 60;
+    const slots = runHours(this.cfg).map((hr) => hr * 60);
+    const nextSlot = slots.find((t) => t > minutesNow);
+    const minutesUntil = nextSlot !== undefined ? nextSlot - minutesNow : 24 * 60 - minutesNow + slots[0];
     const next = new Date(now.getTime() + minutesUntil * 60_000);
     next.setSeconds(0, 0);
     return next;
@@ -112,6 +114,7 @@ export class ReportsService {
       followUps: followUpsDue.map((j) => ({ id: String(j._id), company: j.company, title: j.title, appliedAt: j.appliedAt, followUpAt: j.followUpAt })),
       lastRun,
       nextRunAt: this.nextRunAt(),
+      schedule: scheduleLabel(this.cfg),
       recent,
     };
   }
@@ -409,6 +412,7 @@ export class ReportsService {
       successRate: runs.length ? Math.round((100 * runs.filter((r) => r.status === 'success').length) / runs.length) : null,
       avgDurationSec: done.length ? Math.round(done.reduce((s, r) => s + (r.durationMs ?? 0), 0) / done.length / 1000) : null,
       nextRunAt: this.nextRunAt(),
+      schedule: scheduleLabel(this.cfg),
     };
   }
 }

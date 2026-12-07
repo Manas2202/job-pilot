@@ -3,13 +3,12 @@ import { Inject, Injectable, Logger, Module, OnModuleInit } from '@nestjs/common
 import { InjectModel } from '@nestjs/mongoose';
 import { Job as BullJob, Queue } from 'bullmq';
 import { Model } from 'mongoose';
-import { APP_CONFIG, Env } from '../config/env';
+import { APP_CONFIG, Env, runHours, scheduleLabel } from '../config/env';
 import { DailyRun, DeadLetter, MODELS } from '../database/schemas';
 import { PipelineModule } from '../pipeline/pipeline.module';
 import { PipelineService, RunInProgressError } from '../pipeline/pipeline.service';
 
 export const PIPELINE_QUEUE = 'pipeline';
-export const DAILY_CRON = '0 7 * * *';
 
 const JOB_OPTS = { attempts: 3, backoff: { type: 'exponential', delay: 60_000 }, removeOnComplete: 50, removeOnFail: 200 };
 
@@ -37,10 +36,11 @@ export class SchedulerService implements OnModuleInit {
 
   async onModuleInit() {
     const tz = this.cfg.TZ_NAME;
-    // 07:00 IST: collect → score → tailor → prep. Results appear in the web app.
-    await this.queue.upsertJobScheduler('daily-run', { pattern: DAILY_CRON, tz }, { name: 'daily-run', data: { trigger: 'schedule' }, opts: JOB_OPTS });
+    // RUN_HOURS (default 07:00, 14:00, 21:00): collect → score → tailor → prep. Results appear in the web app.
+    const pattern = `0 ${runHours(this.cfg).join(',')} * * *`;
+    await this.queue.upsertJobScheduler('daily-run', { pattern, tz }, { name: 'daily-run', data: { trigger: 'schedule' }, opts: JOB_OPTS });
     await this.queue.removeJobScheduler('watch-responses').catch(() => undefined); // from the Gmail version
-    this.log.log(`Schedule registered (${tz}): daily-run at 07:00`);
+    this.log.log(`Schedule registered (${tz}): ${scheduleLabel(this.cfg)} [${pattern}]`);
   }
 
   /** Queue a run now; the run record is created first so the UI can show it immediately. */
